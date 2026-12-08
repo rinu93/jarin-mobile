@@ -1,0 +1,15 @@
+# Build output and local machine files
+build/
+.gradle/
+local.properties
+*.apk
+*.aab
+# Signing keys stay off GitHub
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+# Xcode user data
+xcuserdata/
+DerivedData/
+.DS_Store
