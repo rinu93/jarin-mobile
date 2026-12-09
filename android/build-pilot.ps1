@@ -36,8 +36,8 @@ $content = (Get-Content -LiteralPath (Join-Path $source 'AndroidManifest.xml') -
 [IO.File]::WriteAllText($manifest, $content, (New-Object Text.UTF8Encoding($false)))
 
 Invoke-Tool $aapt @('compile','--dir',(Join-Path $source 'res'),'-o',$resources)
-Invoke-Tool $aapt @('link','-I',$PlatformJar,'--manifest',$manifest,'--min-sdk-version','26',
-    '--target-sdk-version','35','--version-code','2','--version-name','0.2.0',
+Invoke-Tool $aapt @('link','-I',$PlatformJar,'--manifest',$manifest,'-A',(Join-Path $source 'assets'),'--min-sdk-version','26',
+    '--target-sdk-version','35','--version-code','3','--version-name','0.3.0',
     '--custom-package','com.jarinfitness.studio','--java',$generated,'-o',$unsigned,$resources)
 $javaFiles = @((Get-ChildItem -LiteralPath (Join-Path $source 'java') -Recurse -Filter '*.java').FullName)
 $javaFiles += @((Get-ChildItem -LiteralPath $generated -Recurse -Filter '*.java').FullName)

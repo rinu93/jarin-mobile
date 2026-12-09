@@ -46,9 +46,11 @@ public final class MainActivity extends Activity {
     private Destination current;
     private ValueCallback<Uri[]> fileCallback;
     private boolean pageFailed;
+    private String phoneLayout;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        phoneLayout = PhoneLayout.load(getAssets());
         getWindow().setStatusBarColor(BACKGROUND);
         getWindow().setNavigationBarColor(BACKGROUND);
         root = vertical();
@@ -242,6 +244,9 @@ public final class MainActivity extends Activity {
 
             @Override public void onPageFinished(WebView view, String url) {
                 if (view != web) return;
+                if (!pageFailed && phoneLayout != null && Navigation.classify(url) == Navigation.Kind.EMBED) {
+                    view.evaluateJavascript(phoneLayout, null);
+                }
                 progress.setVisibility(View.INVISIBLE);
                 if (!pageFailed) errorPanel.setVisibility(View.GONE);
             }

@@ -2,6 +2,15 @@
 
 The opening screen uses the original JARIN exterior wallpaper and barbell mark. Choose Members, Employees, or Owner under Log in, or select Explore the gym to open the public website. Roles remain enforced by the existing JARIN dashboards and Supabase policies. Employees and Owner open the same dashboard, which uses the signed-in account's role. Choose a different account by signing out of the dashboard first.
 
+## Status
+
+| Platform | Version | State |
+| --- | --- | --- |
+| Android | 0.3.0 (code 3) | Pilot APK built and tested on a device |
+| iPhone | 0.2 source | Not yet built, signed or tested. Needs a Mac with Xcode |
+
+Version 0.3 adds the phone layout: after a JARIN page loads, the app runs `assets/phone.js` with `assets/phone.css`. It adds a bottom bar for the dashboard menu, groups the dashboard sections, shows tables as cards and tidies the sign-in screens. The iPhone app doesn't include the phone layout yet.
+
 The pilot needs internet access. It uses the production JARIN pages and can display real production data after sign-in. Use designated test accounts for device tests. The Browser button is available for workflows that depend on a browser window, such as printing, password links opened from email, and some exports. The browser has a separate sign-in session.
 
 ## Android

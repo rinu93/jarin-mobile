@@ -1,0 +1,357 @@
+.jarin-more, .jarin-ask, .jarin-section > h2 { display: none; }
+.jarin-section { display: contents; }
+
+@media (max-width: 680px) {
+  html[data-jarin-phone] {
+    --phone-bg: #14100e;
+    --phone-panel: #211914;
+    --phone-line: #443329;
+    --phone-ink: #f8ede1;
+    --phone-muted: #d5c4b7;
+    --phone-accent: #ffb984;
+    --phone-bar: 64px;
+    --phone-bottom: env(safe-area-inset-bottom, 0px);
+    scroll-padding-bottom: calc(var(--phone-bar) + var(--phone-bottom) + 20px);
+  }
+
+  html[data-jarin-phone] :is(.dock#dock, #mpRail, #lensBtn) {
+    position: fixed;
+    z-index: 75;
+    inset: auto 0 0;
+    transform: none;
+    width: 100%;
+    min-height: calc(var(--phone-bar) + var(--phone-bottom));
+    box-sizing: border-box;
+    margin: 0;
+    padding: 3px 4px calc(3px + var(--phone-bottom));
+    align-items: stretch;
+    gap: 0;
+    border: 0;
+    border-top: 1px solid var(--phone-line);
+    border-radius: 0;
+    background: var(--phone-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 -5px 24px #0005;
+  }
+
+  html[data-jarin-phone] .dock#dock {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  html[data-jarin-phone] .dock-lens { display: none; }
+  html[data-jarin-phone] :is(#dock > a, #dock > button, #mpRail button[data-view], #lensBtn) {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 1px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 10px;
+    color: var(--phone-muted);
+    background: transparent;
+    font: 700 12px/1.12 system-ui, sans-serif;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  html[data-jarin-phone] :is(#dock > a, #dock > button, #mpRail button[data-view], #lensBtn) svg {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    margin: 0;
+  }
+
+  html[data-jarin-phone] :is(#dock, #mpRail) [aria-current],
+  html[data-jarin-phone] #lensBtn[aria-expanded="true"] {
+    color: var(--phone-accent);
+    background-color: #382519;
+  }
+
+  html[data-jarin-phone] #dock .count {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    font-size: 10px;
+    line-height: 1.2;
+    padding: 1px 4px;
+    margin: 0;
+  }
+
+  html[data-jarin-phone] #dock .dot { top: 5px; right: 8px; }
+  html[data-jarin-phone] [data-jarin-more] { display: none; }
+  html[data-jarin-phone] .jarin-more { display: block; }
+
+  html[data-jarin-phone]:is([data-jarin-phone="member"], [data-jarin-phone="team"]) body {
+    background: var(--phone-bg);
+    color-scheme: dark;
+  }
+
+  html[data-jarin-phone] :is(.mp, .app.ab) :is(.glass, .card, .panel):not(.dock, #lensBtn) {
+    background-color: var(--phone-panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  html[data-jarin-phone] :is(.mp, .app.ab) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea),
+  html[data-jarin-phone] .auth :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  html[data-jarin-phone] .auth {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 16px;
+    align-items: start;
+  }
+
+  html[data-jarin-phone] .auth-card {
+    width: min(100%, 420px);
+    padding: 18px;
+    gap: 14px;
+  }
+
+  html[data-jarin-phone] .auth-card .btn { min-height: 44px; }
+  html[data-jarin-phone] .auth-reel { width: min(150px, 45vw); }
+
+  html[data-jarin-phone] :is(.mp, .app.ab) #lensMenu {
+    inset: 0;
+    display: block;
+    padding: 14px 16px calc(var(--phone-bar) + var(--phone-bottom) + 20px);
+    background: var(--phone-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: none;
+  }
+
+  html[data-jarin-phone] #lensMenu .lens-peek { display: none; }
+  html[data-jarin-phone] #lensMenu .lens-in { gap: 0; }
+  html[data-jarin-phone] #lensMenu .lens-acct {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    margin: 0 0 14px;
+    padding: 5px;
+    background: var(--phone-panel);
+    border: 1px solid var(--phone-line);
+    border-radius: 12px;
+  }
+
+  html[data-jarin-phone] #lensMenu .lens-acct .la {
+    flex: 1 1 70px;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 6px 4px;
+    justify-content: center;
+    font: 700 12px/1.2 system-ui, sans-serif;
+    text-align: center;
+  }
+
+  html[data-jarin-phone] #lensMenu :is(.la, .la-x) svg { display: block; width: 16px; height: 16px; }
+  html[data-jarin-phone] #lensMenu .la svg { display: none; }
+  html[data-jarin-phone] #lensMenu .la-x { width: 44px; height: 44px; }
+
+  html[data-jarin-phone] #lensMenu :is(.lens-list, .lens-grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  html[data-jarin-phone] #lensMenu .jarin-section > h2 {
+    display: block;
+    margin: 10px 0 0;
+    color: var(--phone-muted);
+    font: 700 13px/1.4 system-ui, sans-serif;
+  }
+
+  html[data-jarin-phone] #lensMenu :is(.lens-list > button, .lens-grid a) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 9px 14px;
+    border: 1px solid var(--phone-line);
+    border-radius: 10px;
+    background: var(--phone-panel);
+    color: var(--phone-ink);
+    font: 650 15px/1.3 system-ui, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    transition: none;
+  }
+
+  html[data-jarin-phone] #lensMenu [aria-current] { color: var(--phone-accent); border-color: var(--phone-accent); }
+  html[data-jarin-phone] #lensMenu :is(button, a):focus-visible { outline: 2px solid var(--phone-accent); outline-offset: -3px; }
+
+  html[data-jarin-phone="member"] .mp #mpRail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  html[data-jarin-phone="member"] #mpRail .rail-list { display: contents; }
+  html[data-jarin-phone="member"] #mpRail :is(.rail-foot, [data-view="offers"], [data-view="details"]) { display: none; }
+  html[data-jarin-phone="member"] .mp #lensBtn {
+    position: fixed;
+    z-index: 76;
+    inset: auto 4px calc(3px + var(--phone-bottom)) auto;
+    width: calc((100% - 8px) / 4);
+    min-height: calc(var(--phone-bar) - 7px);
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  html[data-jarin-phone="member"] .mp-top {
+    position: static;
+    background: var(--phone-bg);
+  }
+
+  html[data-jarin-phone="member"] .mp:has(#lensMenu) .mp-in > .actions { display: none; }
+  html[data-jarin-phone="member"] .mp-in { height: auto; min-height: 56px; padding-inline: 16px; }
+  html[data-jarin-phone="member"] .mp-main {
+    gap: 14px;
+    padding: 16px 16px calc(var(--phone-bar) + var(--phone-bottom) + 24px);
+  }
+
+  html[data-jarin-phone="member"] .mp-hero { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  html[data-jarin-phone="member"] .mcard-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  html[data-jarin-phone="member"] .mp-main :is(.kpis, .mp-hours) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  html[data-jarin-phone="team"] .ab .topbar {
+    position: static;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 0;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--phone-line);
+    background: var(--phone-bg);
+  }
+
+  html[data-jarin-phone="team"] .topbar .me { min-width: 0; max-width: 100%; overflow-wrap: anywhere; text-align: end; }
+  html[data-jarin-phone="team"] .app.ab #main {
+    gap: 14px;
+    padding: 14px 16px calc(var(--phone-bar) + var(--phone-bottom) + 24px);
+  }
+
+  html[data-jarin-phone="team"] :is(#main .grid2, #main .grid3, .modal .form, #main .form),
+  html[data-jarin-phone="member"] .mp-main .grid2 { grid-template-columns: minmax(0, 1fr); }
+  html[data-jarin-phone="team"] .modal { min-width: 0; max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+  html[data-jarin-phone="team"] :is(#main, .modal) :is(.btn, .iconbtn),
+  html[data-jarin-phone="member"] .mp-main :is(.btn, .iconbtn) { min-height: 44px; }
+
+  html[data-jarin-phone] .tbl-wrap {
+    max-width: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  html[data-jarin-phone] .jarin-record-table, html[data-jarin-phone] .jarin-record-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  html[data-jarin-phone] .jarin-record-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  html[data-jarin-phone] .jarin-record-table tr {
+    display: block;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--phone-line);
+    border-radius: 10px;
+  }
+
+  html[data-jarin-phone] .jarin-record-table td {
+    display: block;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 6px 0;
+  }
+
+  html[data-jarin-phone] .jarin-record-table td::before {
+    content: attr(data-jarin-label) / "";
+    display: block;
+    margin-bottom: 2px;
+    font: 650 12px/1.3 system-ui, sans-serif;
+    color: var(--phone-muted);
+  }
+
+  html[data-jarin-phone="site"] .top-in {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: center;
+  }
+
+  html[data-jarin-phone="site"] .top-in .logins a { min-height: 44px; }
+  html[data-jarin-phone="site"] .jarin-ask {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 10px;
+    color: var(--phone-ink);
+    background: var(--phone-bg);
+    border: 1px solid var(--phone-line);
+    border-radius: 9px;
+    font: 700 13px/1.15 system-ui, sans-serif;
+  }
+
+  html[data-jarin-phone="site"] .hero {
+    min-height: 0;
+    padding-top: clamp(110px, 23vh, 165px);
+    padding-bottom: 24px;
+  }
+
+  html[data-jarin-phone="site"] .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  html[data-jarin-phone="site"] .hero .cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html[data-jarin-phone="site"] .hero .cta .btn { justify-content: center; min-height: 46px; margin: 0; padding-inline: 6px; text-align: center; }
+  html[data-jarin-phone="site"] footer { padding-bottom: calc(var(--phone-bar) + var(--phone-bottom) + 24px); }
+  html[data-jarin-phone="site"] .jc-launch.jarin-chat-proxied { display: none; }
+  html[data-jarin-phone="site"] .jc-panel {
+    inset: auto 8px calc(var(--phone-bar) + var(--phone-bottom) + 8px);
+    z-index: 83;
+    width: auto;
+    height: min(590px, calc(100vh - var(--phone-bar) - var(--phone-bottom) - 16px));
+    height: min(590px, calc(100dvh - var(--phone-bar) - var(--phone-bottom) - 16px));
+  }
+}
