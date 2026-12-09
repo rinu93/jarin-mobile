@@ -276,6 +276,11 @@ struct PortalView: UIViewRepresentable {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .default()
         configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
+        if let script = phoneLayoutScript() {
+            configuration.userContentController.addUserScript(
+                WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+            )
+        }
         let web = WKWebView(frame: .zero, configuration: configuration)
         web.navigationDelegate = context.coordinator
         web.allowsBackForwardNavigationGestures = true
@@ -285,6 +290,15 @@ struct PortalView: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: WKWebView, context: Context) { }
+
+    private func phoneLayoutScript() -> String? {
+        guard let scriptURL = Bundle.main.url(forResource: "phone", withExtension: "js", subdirectory: "phone-layout"),
+              let cssURL = Bundle.main.url(forResource: "phone", withExtension: "css", subdirectory: "phone-layout"),
+              let script = try? String(contentsOf: scriptURL, encoding: .utf8),
+              let css = try? String(contentsOf: cssURL, encoding: .utf8),
+              let data = try? JSONEncoder().encode(css) else { return nil }
+        return "(\(script))(\(String(decoding: data, as: UTF8.self)));"
+    }
 
     final class Coordinator: NSObject, WKNavigationDelegate {
         let state: PortalState

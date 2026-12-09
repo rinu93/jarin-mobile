@@ -21,6 +21,7 @@ $align = Join-Path $BuildTools 'zipalign.exe'
 $d8 = Join-Path $BuildTools 'lib/d8.jar'
 $signer = Join-Path $BuildTools 'lib/apksigner.jar'
 $source = Join-Path $AndroidProject 'app/src/main'
+$phoneLayout = Join-Path (Split-Path -Parent $AndroidProject) 'phone-layout'
 $dirs = @($BuildDirectory, (Join-Path $BuildDirectory 'java'), (Join-Path $BuildDirectory 'classes'), (Join-Path $BuildDirectory 'dex'))
 foreach ($dir in $dirs) { $null = New-Item -ItemType Directory -Force -Path $dir }
 $generated = $dirs[1]
@@ -36,8 +37,8 @@ $content = (Get-Content -LiteralPath (Join-Path $source 'AndroidManifest.xml') -
 [IO.File]::WriteAllText($manifest, $content, (New-Object Text.UTF8Encoding($false)))
 
 Invoke-Tool $aapt @('compile','--dir',(Join-Path $source 'res'),'-o',$resources)
-Invoke-Tool $aapt @('link','-I',$PlatformJar,'--manifest',$manifest,'-A',(Join-Path $source 'assets'),'--min-sdk-version','26',
-    '--target-sdk-version','35','--version-code','3','--version-name','0.3.0',
+Invoke-Tool $aapt @('link','-I',$PlatformJar,'--manifest',$manifest,'--min-sdk-version','26',
+    '--target-sdk-version','35','--version-code','3','--version-name','0.3.0','-A',$phoneLayout,
     '--custom-package','com.jarinfitness.studio','--java',$generated,'-o',$unsigned,$resources)
 $javaFiles = @((Get-ChildItem -LiteralPath (Join-Path $source 'java') -Recurse -Filter '*.java').FullName)
 $javaFiles += @((Get-ChildItem -LiteralPath $generated -Recurse -Filter '*.java').FullName)
@@ -62,7 +63,7 @@ if (!(Test-Path -LiteralPath $key)) {
         '-keyalg','RSA','-keysize','2048','-validity','3650','-dname','CN=JARIN Android Pilot')
 }
 Invoke-Tool $java @('-jar',$signer,'sign','--ks',$key,'--ks-key-alias','jarin-pilot',
-    '--ks-pass','pass:android','--key-pass','pass:android','--out',$OutputApk,$aligned)
+    '--ks-pass','pass:android','--key-pass','pass:android','--v4-signing-enabled','false','--out',$OutputApk,$aligned)
 Invoke-Tool $java @('-jar',$signer,'verify','--verbose','--print-certs',$OutputApk)
 Invoke-Tool $align @('-c','4',$OutputApk)
 Invoke-Tool $aapt @('dump','badging',$OutputApk)

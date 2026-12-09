@@ -6,12 +6,12 @@ The opening screen uses the original JARIN exterior wallpaper and barbell mark. 
 
 | Platform | Version | State |
 | --- | --- | --- |
-| Android | 0.3.0 (code 3) | Pilot APK built and tested on a device |
-| iPhone | 0.2 source | Not yet built, signed or tested. Needs a Mac with Xcode |
-
-Version 0.3 adds the phone layout: after a JARIN page loads, the app runs `assets/phone.js` with `assets/phone.css`. It adds a bottom bar for the dashboard menu, groups the dashboard sections, shows tables as cards and tidies the sign-in screens. The iPhone app doesn't include the phone layout yet.
+| Android | 0.3.0 (code 3) | Pilot APK built, signature verified, installed and tested on a device. Signed-in screens still need acceptance checks |
+| iPhone | 0.3.0 source | Includes the phone layout. Not yet built, signed or tested. Needs a Mac with Xcode |
 
 The pilot needs internet access. It uses the production JARIN pages and can display real production data after sign-in. Use designated test accounts for device tests. The Browser button is available for workflows that depend on a browser window, such as printing, password links opened from email, and some exports. The browser has a separate sign-in session.
+
+Version 0.3 uses the shared `phone-layout/` styles and script for the in-app experience on narrow screens. Both platform builds bundle this folder. The public, member and team pages continue to load from the existing production URLs. Android pilot version 0.3 can be installed over version 0.2 when signed with the same pilot key.
 
 ## Android
 

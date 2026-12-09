@@ -10,25 +10,29 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
-/** Phone layout fixes for the JARIN pages: assets/phone.js is called with assets/phone.css after each page loads. */
 final class PhoneLayout {
-    private PhoneLayout() { }
+    private PhoneLayout() {}
 
-    /** The script to run in the page, or null if the assets cannot be read. */
     static String load(AssetManager assets) {
         try {
-            return "(" + read(assets, "phone.js") + ")(" + JSONObject.quote(read(assets, "phone.css")) + ");";
+            String script = read(assets, "phone.js");
+            String css = read(assets, "phone.css");
+            return "(" + script + ")(" + JSONObject.quote(css) + ");";
         } catch (IOException error) {
             Log.w("JarinPhoneLayout", "Could not load the phone layout", error);
             return null;
         }
     }
 
-    private static String read(AssetManager assets, String name) throws IOException {
-        try (InputStream in = assets.open(name); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+    private static String read(AssetManager assets, String file) throws IOException {
+        try (InputStream input = assets.open(file);
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[4096];
-            for (int n; (n = in.read(buffer)) != -1; ) out.write(buffer, 0, n);
-            return new String(out.toByteArray(), StandardCharsets.UTF_8);
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                output.write(buffer, 0, count);
+            }
+            return new String(output.toByteArray(), StandardCharsets.UTF_8);
         }
     }
 }
